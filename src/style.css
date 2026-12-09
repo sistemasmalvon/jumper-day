@@ -592,6 +592,158 @@ img {
   border-radius: 2px;
 }
 
+/* ——— Desktop only (mobile intacto) ——— */
+
+@media (min-width: 900px) {
+  .login-page {
+    align-items: center;
+    padding: 3rem 2.5rem calc(3rem + env(safe-area-inset-bottom));
+  }
+
+  .login-layout {
+    max-width: 58rem;
+  }
+
+  .list-header {
+    position: static;
+    margin: 0;
+    padding: 0 0 1.75rem;
+    border-bottom: none;
+    background: transparent;
+  }
+
+  .login-logo-img {
+    height: 2.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .login-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .login-lead {
+    font-size: 1.0625rem;
+  }
+
+  .dept-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .dept-tile {
+    border-radius: 4px;
+    transition: border-color var(--motion-fast) ease,
+      background-color var(--motion-fast) ease,
+      transform var(--motion-fast) var(--ease-out),
+      box-shadow var(--motion-fast) ease;
+  }
+
+  .dept-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26, 22, 20, 0.06);
+  }
+
+  .dept-tile-label {
+    font-size: 0.875rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .detail-header {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+
+  .detail-logo {
+    height: 1.5rem;
+  }
+
+  .detail-main {
+    flex-direction: row;
+    align-items: stretch;
+    overflow: hidden;
+    max-width: 72rem;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .detail-media {
+    flex: 0 0 min(38%, 26rem);
+    width: min(38%, 26rem);
+    align-self: stretch;
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .detail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .detail-body {
+    flex: 1 1 auto;
+    max-width: none;
+    margin: 0;
+    padding: 2.25rem 2.75rem calc(2.5rem + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dept-title {
+    font-size: 2.125rem;
+  }
+
+  .dept-tagline {
+    font-size: 1.125rem;
+    max-width: 48ch;
+  }
+
+  .dept-p {
+    font-size: 1rem;
+    max-width: 58ch;
+  }
+
+  .dept-role-title,
+  .dept-section-title {
+    font-size: 1.125rem;
+  }
+
+  .dept-list li,
+  .dept-curiosities li,
+  .dept-li {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .login-layout {
+    max-width: 64rem;
+  }
+
+  .dept-grid {
+    gap: 1.15rem;
+  }
+
+  .detail-main {
+    max-width: 80rem;
+  }
+
+  .detail-media {
+    flex-basis: min(36%, 28rem);
+    width: min(36%, 28rem);
+  }
+
+  .detail-body {
+    padding-left: 3.25rem;
+    padding-right: 3.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
