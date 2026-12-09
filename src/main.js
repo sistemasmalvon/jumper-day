@@ -474,13 +474,14 @@ function renderGrid() {
     btn.dataset.deptId = dept.id
     btn.setAttribute('aria-label', dept.name)
     btn.style.setProperty('--dept-color', dept.color)
-    btn.style.animation = `mvFadeUp var(--motion-enter) var(--ease-out) both`
-    btn.style.animationDelay = `${60 + index * 40}ms`
+    btn.style.setProperty('--stagger', `${60 + index * 40}ms`)
+    btn.classList.add('dept-tile--enter')
 
+    const thumb = dept.thumb || dept.image
     btn.innerHTML = `
       <span class="dept-tile-media">
         <span class="dept-tile-bar" aria-hidden="true"></span>
-        <img class="dept-tile-image" src="${dept.image}" alt="" loading="eager" />
+        <img class="dept-tile-image" src="${thumb}" alt="${dept.name}" loading="eager" decoding="async" />
       </span>
       <span class="dept-tile-label">${dept.name}</span>
     `
@@ -503,6 +504,8 @@ function showDetail(dept) {
   detailBar.style.background = dept.color
   detailImage.src = dept.image
   detailImage.alt = dept.name
+  detailImage.decoding = 'async'
+  detailImage.loading = 'eager'
   detailBody.innerHTML = renderDeptContent(dept.content)
 
   viewList.hidden = true

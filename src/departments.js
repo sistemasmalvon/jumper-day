@@ -2,10 +2,183 @@
 
 export const DEPARTMENTS = [
   {
+    id: 'compras',
+    name: 'Compras',
+    color: '#38bdf8',
+    image: '/departments/compras.webp',
+    thumb: '/departments/thumbs/compras.webp',
+    content: {
+      title: 'Dehesa del Acuerdo',
+      tagline: 'Queso Curado · Departamento de Compras · Afinado durante años de negociaciones',
+      intro: [
+        'Si Malvón fuera una cesta de Navidad, Compras sería un queso curado.',
+        'Porque los buenos acuerdos, igual que los buenos quesos, no aparecen de un día para otro.',
+        'Requieren experiencia, criterio y saber encontrar el equilibrio perfecto.',
+      ],
+      masters: {
+        title: 'Los maestros queseros',
+        lead: 'En Dehesa del Acuerdo conviven dos formas de maduración.',
+      },
+      roles: [
+        {
+          title: 'Curación en casa',
+          lead: 'Años conociendo la receta, los ingredientes y cada rincón de Malvón.',
+          items: [
+            'Conocimiento del negocio',
+            'Experiencia interna',
+            'Relaciones consolidadas',
+            'Memoria de la compañía',
+          ],
+        },
+        {
+          title: 'Curación de origen',
+          lead: 'Experiencia adquirida en otras queserías antes de llegar a Malvón.',
+          items: [
+            'Nuevas perspectivas',
+            'Experiencia sectorial',
+            'Mejores prácticas',
+            'Nuevas oportunidades',
+          ],
+        },
+      ],
+      ingredients: {
+        title: 'Ingredientes',
+        items: [
+          'Proveedores de confianza',
+          'Calidad contrastada',
+          'Negociaciones inteligentes',
+          'Capacidad de anticipación',
+          'Mucho criterio',
+        ],
+      },
+      tastingNotes: {
+        title: 'Notas de cata',
+        items: [
+          { label: 'Entrada', text: '¿Hay margen para mejorar el precio?' },
+          { label: 'Notas medias', text: '¿Y los plazos de entrega?' },
+          { label: 'Final persistente', text: '¿Podemos tenerlo para ayer?' },
+        ],
+      },
+      quality: {
+        title: 'Sello de calidad',
+        items: [
+          'Selección limitada',
+          'Afinado por especialistas',
+          'Compatible con Finanzas',
+          'Aprobado por Operaciones',
+        ],
+      },
+      closing: {
+        title: 'Mensaje del productor',
+        paragraphs: [
+          'Un buen acuerdo es como un buen queso curado.',
+          'Lleva tiempo, requiere paciencia y mejora con la experiencia.',
+          'Por suerte, en Compras saben bastante de ambas cosas.',
+        ],
+        signoff: 'Dehesa del Acuerdo · Queso Curado · Selección Especial Compras',
+      },
+    },
+  },
+  {
+    id: 'expansion',
+    name: 'Expansión',
+    color: '#a78bfa',
+    image: '/departments/expansion.webp',
+    thumb: '/departments/thumbs/expansion.webp',
+    content: {
+      title: 'La Parra Nómada',
+      tagline: 'Blend Internacional · Selección Especial Expansión',
+      intro: [
+        'Si Malvón fuera una cesta de Navidad, Expansión sería una botella de vino blanco.',
+        'Porque cada nuevo mercado aporta matices diferentes, pero el objetivo siempre es el mismo: que todos formen parte de la misma mezcla.',
+        'Como ocurre con un buen vino, el secreto no está en una única uva, sino en encontrar el equilibrio perfecto entre todas ellas.',
+      ],
+      roles: [
+        {
+          title: 'Director de Expansión',
+          nickname: 'El enólogo jefe',
+          lead: 'Selecciona los mejores terrenos, identifica oportunidades y decide dónde plantar la próxima viña.',
+          items: [
+            'Estrategia de crecimiento',
+            'Desarrollo internacional',
+            'Búsqueda de oportunidades',
+            'Nuevos mercados',
+            'Aperturas',
+          ],
+        },
+        {
+          title: 'Equipo de Expansión',
+          nickname: 'La bodega',
+          lead: 'Transforma las oportunidades en realidad. Porque encontrar el mercado adecuado es importante. Conseguir que una apertura suceda lo es todavía más.',
+          items: [
+            'Búsqueda de ubicaciones',
+            'Aperturas nacionales e internacionales',
+            'Desarrollo de negocio',
+            'Relación con franquiciados y partners',
+            'Implantación de la marca',
+          ],
+        },
+      ],
+      blend: {
+        title: 'Composición del Blend',
+        lead: 'Elaborado con una cuidada selección de variedades procedentes de:',
+        items: ['España', 'Portugal', 'Francia', 'Estados Unidos', 'Canadá'],
+      },
+      future: {
+        title: 'Añadas futuras',
+        lead: 'Actualmente en proceso de maduración:',
+        items: ['Próximos mercados'],
+        paragraphs: [
+          'Porque la expansión, igual que un gran vino, nunca termina de elaborarse.',
+          'Siempre hay una nueva cosecha esperando.',
+        ],
+      },
+      tastingNotes: {
+        title: 'Notas de cata',
+        items: [
+          { label: 'Entrada', text: 'Fresca con aroma a nuevas aperturas.' },
+          { label: 'Matices', text: 'Internacionales.' },
+          { label: 'Final', text: 'Largo con recuerdos de nuevos mercados.' },
+          { label: 'Persistencia', text: 'Elegante de locales todavía por descubrir.' },
+        ],
+      },
+      pairing: {
+        title: 'Maridaje recomendado',
+        lead: 'Perfecto para acompañar:',
+        items: [
+          'Nuevas aperturas',
+          'Firmas de franquicia',
+          'Viajes de prospección',
+          'Mercados por conquistar',
+        ],
+      },
+      quality: {
+        title: 'Sello de calidad',
+        items: [
+          'Blend internacional',
+          'Selección limitada',
+          'Elaborado con visión de futuro',
+          'Apto para cruzar fronteras',
+        ],
+      },
+      closing: {
+        title: 'Mensaje de la bodega',
+        paragraphs: [
+          'Algunas marcas crecen abriendo más tiendas.',
+          'Otras crecen llegando más lejos.',
+          'Este vino está elaborado con las uvas de los países donde Malvón ya ha echado raíces y con la ilusión de todas aquellas que todavía están por incorporarse al coupage.',
+          'Porque los mejores blends siempre admiten una variedad más.',
+        ],
+        signoff: 'La Parra Nómada · Blend Internacional · Selección Especial Expansión',
+      },
+    },
+  },
+  {
     id: 'finanzas',
     name: 'Finanzas',
     color: '#fbbf24',
-    image: '/departments/finanzas.png',
+    image: '/departments/finanzas.webp',
+    thumb: '/departments/thumbs/finanzas.webp',
     content: {
       title: 'Departamento de Finanzas',
       tagline: 'Los guardianes de que todo cuadre',
@@ -87,131 +260,11 @@ export const DEPARTMENTS = [
     },
   },
   {
-    id: 'operaciones',
-    name: 'Operaciones',
-    color: '#34d399',
-    image: '/departments/operaciones.jpeg',
-    content: {
-      title: 'Selección Operaciones',
-      tagline: 'La caja que hace que todo llegue caliente y a tiempo',
-      intro: [
-        'Si Malvón fuera una cesta de Navidad, Operaciones sería una caja de empanadas.',
-        'Porque es el departamento que consigue que todo funcione, que las tiendas abran, que los pedidos salgan, que los clientes queden satisfechos y que la experiencia sea la misma en cualquier punto de venta.',
-        'Una caja, muchas variedades. Un departamento, muchas especialidades.',
-      ],
-      assortmentLead: {
-        title: 'Nuestro surtido especial',
-      },
-      roles: [
-        {
-          title: 'Empanada Dirección',
-          nickname: 'La receta original',
-          lead: 'Puede que no la veas todos los días, pero está detrás de todo el menú. Define prioridades, toma decisiones y marca el rumbo.',
-          items: ['Estrategia', 'Coordinación', 'Visión global'],
-        },
-        {
-          title: 'Empanada de Datos',
-          nickname: 'Ingredientes medidos al gramo',
-          lead: 'Porque detrás de cada decisión hay números. Y detrás de esos números siempre hay alguien analizándolos.',
-          items: ['KPIs', 'Análisis', 'Reporting', 'Mejora continua'],
-        },
-        {
-          title: 'Empanada Delivery',
-          nickname: 'Recién salida del horno',
-          lead: 'Especialmente diseñada para llegar donde haga falta.',
-          items: [
-            'Plataformas',
-            'Logística',
-            'Experiencia de entrega',
-            'Seguimiento operacional',
-          ],
-        },
-        {
-          title: 'Empanada Formación',
-          nickname: 'La receta que se transmite',
-          lead: 'Porque ninguna empanada sale igual de bien si nadie enseña cómo hacerla.',
-          items: [
-            'Onboarding',
-            'Formación continua',
-            'Procedimientos',
-            'Estándares operativos',
-          ],
-        },
-        {
-          title: 'Empanada Soporte',
-          nickname: 'La favorita de las tiendas',
-          lead: 'Disponible cuando surge una duda. Y también cuando surgen diez a la vez.',
-          items: [
-            'Soporte a tiendas',
-            'Soporte al cliente',
-            'Resolución de incidencias',
-            'Acompañamiento operativo',
-          ],
-        },
-        {
-          title: 'Empanada Catering',
-          nickname: 'Formato familiar',
-          lead: 'Pensada para grandes ocasiones.',
-          items: [
-            'Eventos',
-            'Producción especial',
-            'Coordinación logística',
-            'Experiencias de marca',
-          ],
-        },
-        {
-          title: 'Empanada District Manager',
-          nickname: 'La receta viajera',
-          lead: 'Recorre más tiendas que ninguna otra variedad. Siempre comprobando que la experiencia sea la misma en todas partes.',
-          items: [
-            'Seguimiento de tiendas',
-            'Acompañamiento de equipos',
-            'Cumplimiento de estándares',
-            'Desarrollo operativo',
-          ],
-        },
-        {
-          title: 'Empanada Mantenimiento',
-          nickname: 'Crujiente por fuera, imprescindible por dentro',
-          lead: 'No suele ser protagonista. Hasta que deja de estar.',
-          items: [
-            'Reparaciones',
-            'Preventivo',
-            'Correctivo',
-            'Infraestructuras',
-            'Equipamiento',
-          ],
-        },
-      ],
-      nutrition: {
-        title: 'Información nutricional',
-        lead: 'Por cada 100 g de Operaciones:',
-        items: [
-          '30% coordinación',
-          '20% organización',
-          '15% resolución de problemas',
-          '15% planificación',
-          '10% llamadas inesperadas',
-          '10% milagros operativos',
-        ],
-      },
-      closing: {
-        title: 'Mensaje del obrador',
-        paragraphs: [
-          'Las mejores empanadas no dependen de un único ingrediente.',
-          'Lo importante es que todas las recetas trabajen juntas.',
-          'Exactamente igual que en Operaciones.',
-        ],
-        signoff: 'Selección Operaciones Malvón',
-        note: 'La caja que hace que todo funcione.',
-      },
-    },
-  },
-  {
     id: 'it',
     name: 'IT',
     color: '#60a5fa',
-    image: '/departments/it.png',
+    image: '/departments/it.webp',
+    thumb: '/departments/thumbs/it.webp',
     content: {
       title: 'Reiniciard®',
       tagline: 'Edición 2.0 · Ahora con trocitos crujientes de IA y sabor a cookies aceptadas sin leer',
@@ -349,7 +402,8 @@ export const DEPARTMENTS = [
     id: 'marketing',
     name: 'Marketing',
     color: '#c084fc',
-    image: '/departments/marketing.png',
+    image: '/departments/marketing.webp',
+    thumb: '/departments/thumbs/marketing.webp',
     content: {
       title: 'Bombones Marketing Collection: Los Angelitos',
       tagline: 'El surtido que hace irresistible la marca',
@@ -428,10 +482,133 @@ export const DEPARTMENTS = [
     },
   },
   {
+    id: 'operaciones',
+    name: 'Operaciones',
+    color: '#34d399',
+    image: '/departments/operaciones.webp',
+    thumb: '/departments/thumbs/operaciones.webp',
+    content: {
+      title: 'Selección Operaciones',
+      tagline: 'La caja que hace que todo llegue caliente y a tiempo',
+      intro: [
+        'Si Malvón fuera una cesta de Navidad, Operaciones sería una caja de empanadas.',
+        'Porque es el departamento que consigue que todo funcione, que las tiendas abran, que los pedidos salgan, que los clientes queden satisfechos y que la experiencia sea la misma en cualquier punto de venta.',
+        'Una caja, muchas variedades. Un departamento, muchas especialidades.',
+      ],
+      assortmentLead: {
+        title: 'Nuestro surtido especial',
+      },
+      roles: [
+        {
+          title: 'Empanada Dirección',
+          nickname: 'La receta original',
+          lead: 'Puede que no la veas todos los días, pero está detrás de todo el menú. Define prioridades, toma decisiones y marca el rumbo.',
+          items: ['Estrategia', 'Coordinación', 'Visión global'],
+        },
+        {
+          title: 'Empanada de Datos',
+          nickname: 'Ingredientes medidos al gramo',
+          lead: 'Porque detrás de cada decisión hay números. Y detrás de esos números siempre hay alguien analizándolos.',
+          items: ['KPIs', 'Análisis', 'Reporting', 'Mejora continua'],
+        },
+        {
+          title: 'Empanada Delivery',
+          nickname: 'Recién salida del horno',
+          lead: 'Especialmente diseñada para llegar donde haga falta.',
+          items: [
+            'Plataformas',
+            'Logística',
+            'Experiencia de entrega',
+            'Seguimiento operacional',
+          ],
+        },
+        {
+          title: 'Empanada Formación',
+          nickname: 'La receta que se transmite',
+          lead: 'Porque ninguna empanada sale igual de bien si nadie enseña cómo hacerla.',
+          items: [
+            'Onboarding',
+            'Formación continua',
+            'Procedimientos',
+            'Estándares operativos',
+          ],
+        },
+        {
+          title: 'Empanada Soporte',
+          nickname: 'La favorita de las tiendas',
+          lead: 'Disponible cuando surge una duda. Y también cuando surgen diez a la vez.',
+          items: [
+            'Soporte a tiendas',
+            'Soporte al cliente',
+            'Resolución de incidencias',
+            'Acompañamiento operativo',
+          ],
+        },
+        {
+          title: 'Empanada Catering',
+          nickname: 'Formato familiar',
+          lead: 'Pensada para grandes ocasiones.',
+          items: [
+            'Eventos',
+            'Producción especial',
+            'Coordinación logística',
+            'Experiencias de marca',
+          ],
+        },
+        {
+          title: 'Empanada District Manager',
+          nickname: 'La receta viajera',
+          lead: 'Recorre más tiendas que ninguna otra variedad. Siempre comprobando que la experiencia sea la misma en todas partes.',
+          items: [
+            'Seguimiento de tiendas',
+            'Acompañamiento de equipos',
+            'Cumplimiento de estándares',
+            'Desarrollo operativo',
+          ],
+        },
+        {
+          title: 'Empanada Mantenimiento',
+          nickname: 'Crujiente por fuera, imprescindible por dentro',
+          lead: 'No suele ser protagonista. Hasta que deja de estar.',
+          items: [
+            'Reparaciones',
+            'Preventivo',
+            'Correctivo',
+            'Infraestructuras',
+            'Equipamiento',
+          ],
+        },
+      ],
+      nutrition: {
+        title: 'Información nutricional',
+        lead: 'Por cada 100 g de Operaciones:',
+        items: [
+          '30% coordinación',
+          '20% organización',
+          '15% resolución de problemas',
+          '15% planificación',
+          '10% llamadas inesperadas',
+          '10% milagros operativos',
+        ],
+      },
+      closing: {
+        title: 'Mensaje del obrador',
+        paragraphs: [
+          'Las mejores empanadas no dependen de un único ingrediente.',
+          'Lo importante es que todas las recetas trabajen juntas.',
+          'Exactamente igual que en Operaciones.',
+        ],
+        signoff: 'Selección Operaciones Malvón',
+        note: 'La caja que hace que todo funcione.',
+      },
+    },
+  },
+  {
     id: 'rrhh',
     name: 'RRHH',
     color: '#fb7185',
-    image: '/departments/rrhh.png',
+    image: '/departments/rrhh.webp',
+    thumb: '/departments/thumbs/rrhh.webp',
     content: {
       title: 'Gran Reserva Talento',
       tagline: 'Capital Humano y Talento · Curado lentamente para dar lo mejor de sí',
@@ -513,180 +690,11 @@ export const DEPARTMENTS = [
     },
   },
   {
-    id: 'compras',
-    name: 'Compras',
-    color: '#38bdf8',
-    image: '/departments/compras.png',
-    content: {
-      title: 'Dehesa del Acuerdo',
-      tagline: 'Queso Curado · Departamento de Compras · Afinado durante años de negociaciones',
-      intro: [
-        'Si Malvón fuera una cesta de Navidad, Compras sería un queso curado.',
-        'Porque los buenos acuerdos, igual que los buenos quesos, no aparecen de un día para otro.',
-        'Requieren experiencia, criterio y saber encontrar el equilibrio perfecto.',
-      ],
-      masters: {
-        title: 'Los maestros queseros',
-        lead: 'En Dehesa del Acuerdo conviven dos formas de maduración.',
-      },
-      roles: [
-        {
-          title: 'Curación en casa',
-          lead: 'Años conociendo la receta, los ingredientes y cada rincón de Malvón.',
-          items: [
-            'Conocimiento del negocio',
-            'Experiencia interna',
-            'Relaciones consolidadas',
-            'Memoria de la compañía',
-          ],
-        },
-        {
-          title: 'Curación de origen',
-          lead: 'Experiencia adquirida en otras queserías antes de llegar a Malvón.',
-          items: [
-            'Nuevas perspectivas',
-            'Experiencia sectorial',
-            'Mejores prácticas',
-            'Nuevas oportunidades',
-          ],
-        },
-      ],
-      ingredients: {
-        title: 'Ingredientes',
-        items: [
-          'Proveedores de confianza',
-          'Calidad contrastada',
-          'Negociaciones inteligentes',
-          'Capacidad de anticipación',
-          'Mucho criterio',
-        ],
-      },
-      tastingNotes: {
-        title: 'Notas de cata',
-        items: [
-          { label: 'Entrada', text: '¿Hay margen para mejorar el precio?' },
-          { label: 'Notas medias', text: '¿Y los plazos de entrega?' },
-          { label: 'Final persistente', text: '¿Podemos tenerlo para ayer?' },
-        ],
-      },
-      quality: {
-        title: 'Sello de calidad',
-        items: [
-          'Selección limitada',
-          'Afinado por especialistas',
-          'Compatible con Finanzas',
-          'Aprobado por Operaciones',
-        ],
-      },
-      closing: {
-        title: 'Mensaje del productor',
-        paragraphs: [
-          'Un buen acuerdo es como un buen queso curado.',
-          'Lleva tiempo, requiere paciencia y mejora con la experiencia.',
-          'Por suerte, en Compras saben bastante de ambas cosas.',
-        ],
-        signoff: 'Dehesa del Acuerdo · Queso Curado · Selección Especial Compras',
-      },
-    },
-  },
-  {
-    id: 'expansion',
-    name: 'Expansión',
-    color: '#a78bfa',
-    image: '/departments/expansion.png',
-    content: {
-      title: 'La Parra Nómada',
-      tagline: 'Blend Internacional · Selección Especial Expansión',
-      intro: [
-        'Si Malvón fuera una cesta de Navidad, Expansión sería una botella de vino blanco.',
-        'Porque cada nuevo mercado aporta matices diferentes, pero el objetivo siempre es el mismo: que todos formen parte de la misma mezcla.',
-        'Como ocurre con un buen vino, el secreto no está en una única uva, sino en encontrar el equilibrio perfecto entre todas ellas.',
-      ],
-      roles: [
-        {
-          title: 'Director de Expansión',
-          nickname: 'El enólogo jefe',
-          lead: 'Selecciona los mejores terrenos, identifica oportunidades y decide dónde plantar la próxima viña.',
-          items: [
-            'Estrategia de crecimiento',
-            'Desarrollo internacional',
-            'Búsqueda de oportunidades',
-            'Nuevos mercados',
-            'Aperturas',
-          ],
-        },
-        {
-          title: 'Equipo de Expansión',
-          nickname: 'La bodega',
-          lead: 'Transforma las oportunidades en realidad. Porque encontrar el mercado adecuado es importante. Conseguir que una apertura suceda lo es todavía más.',
-          items: [
-            'Búsqueda de ubicaciones',
-            'Aperturas nacionales e internacionales',
-            'Desarrollo de negocio',
-            'Relación con franquiciados y partners',
-            'Implantación de la marca',
-          ],
-        },
-      ],
-      blend: {
-        title: 'Composición del Blend',
-        lead: 'Elaborado con una cuidada selección de variedades procedentes de:',
-        items: ['España', 'Portugal', 'Francia', 'Estados Unidos', 'Canadá'],
-      },
-      future: {
-        title: 'Añadas futuras',
-        lead: 'Actualmente en proceso de maduración:',
-        items: ['Próximos mercados'],
-        paragraphs: [
-          'Porque la expansión, igual que un gran vino, nunca termina de elaborarse.',
-          'Siempre hay una nueva cosecha esperando.',
-        ],
-      },
-      tastingNotes: {
-        title: 'Notas de cata',
-        items: [
-          { label: 'Entrada', text: 'Fresca con aroma a nuevas aperturas.' },
-          { label: 'Matices', text: 'Internacionales.' },
-          { label: 'Final', text: 'Largo con recuerdos de nuevos mercados.' },
-          { label: 'Persistencia', text: 'Elegante de locales todavía por descubrir.' },
-        ],
-      },
-      pairing: {
-        title: 'Maridaje recomendado',
-        lead: 'Perfecto para acompañar:',
-        items: [
-          'Nuevas aperturas',
-          'Firmas de franquicia',
-          'Viajes de prospección',
-          'Mercados por conquistar',
-        ],
-      },
-      quality: {
-        title: 'Sello de calidad',
-        items: [
-          'Blend internacional',
-          'Selección limitada',
-          'Elaborado con visión de futuro',
-          'Apto para cruzar fronteras',
-        ],
-      },
-      closing: {
-        title: 'Mensaje de la bodega',
-        paragraphs: [
-          'Algunas marcas crecen abriendo más tiendas.',
-          'Otras crecen llegando más lejos.',
-          'Este vino está elaborado con las uvas de los países donde Malvón ya ha echado raíces y con la ilusión de todas aquellas que todavía están por incorporarse al coupage.',
-          'Porque los mejores blends siempre admiten una variedad más.',
-        ],
-        signoff: 'La Parra Nómada · Blend Internacional · Selección Especial Expansión',
-      },
-    },
-  },
-  {
     id: 'socios',
     name: 'Socios',
     color: '#8e0800',
-    image: '/departments/socios.png',
+    image: '/departments/socios.webp',
+    thumb: '/departments/thumbs/socios.webp',
     content: {
       title: 'Tres Cepas',
       tagline: 'Gran Reserva Fundadores · Producción ilimitada',
@@ -780,7 +788,7 @@ export const DEPARTMENTS = [
         note: 'Porque las mejores añadas todavía están por llegar.',
       },
     },
-  },
+  }
 ]
 
 export function getDepartmentById(id) {

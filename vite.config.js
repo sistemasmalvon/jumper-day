@@ -5,8 +5,11 @@ export default defineConfig({
     port: 5175,
     host: true,
     watch: {
-      // OneDrive suele bloquear PNGs grandes y tumba el watcher (EBUSY)
+      // Evita EBUSY de OneDrive con assets grandes
       ignored: ['**/public/departments/**'],
+      usePolling: false,
     },
   },
+  // Asegura que public/ se sirva bien en rutas SPA (/finanzas, etc.)
+  appType: 'spa',
 })
