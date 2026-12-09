@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F4F1" />
+    <meta name="color-scheme" content="light" />
+    <title>RRHH Pilar · Seleccionar departamento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/logo-malvon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="view-list" class="login-page">
+      <main class="login-layout">
+        <img
+          class="login-logo-img"
+          src="/logo-malvon.svg"
+          alt="Malvón"
+          width="148"
+          height="40"
+        />
+
+        <div class="login-copy">
+          <h1 class="login-title">Elegí tu departamento</h1>
+        </div>
+
+        <div
+          id="dept-grid"
+          class="dept-grid"
+          role="listbox"
+          aria-label="Departamentos"
+        ></div>
+      </main>
+    </div>
+
+    <div id="view-detail" class="detail-page" hidden>
+      <header class="detail-header">
+        <button id="btn-back" type="button" class="btn-back" aria-label="Volver">
+          ‹
+        </button>
+        <img
+          class="detail-logo"
+          src="/logo-malvon.svg"
+          alt="Malvón"
+          width="96"
+          height="26"
+        />
+        <span class="detail-header-spacer" aria-hidden="true"></span>
+      </header>
+
+      <main class="detail-main malvon-scroll">
+        <div class="detail-media">
+          <span class="detail-bar" id="detail-bar" aria-hidden="true"></span>
+          <img id="detail-image" class="detail-image" alt="" />
+        </div>
+
+        <article class="detail-body" id="detail-body"></article>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
