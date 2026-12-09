@@ -112,6 +112,11 @@ img {
   text-align: center;
 }
 
+.login-copy .login-lead {
+  margin: 0 auto;
+  max-width: 28ch;
+}
+
 .login-eyebrow {
   margin: 0 0 0.75rem;
   font-size: 11px;

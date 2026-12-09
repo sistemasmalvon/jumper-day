@@ -494,7 +494,7 @@ function showList() {
   viewDetail.hidden = true
   viewList.hidden = false
   document.body.style.overflow = ''
-  document.title = 'RRHH Pilar · Seleccionar departamento'
+  document.title = 'JUMPER DAY'
 }
 
 function showDetail(dept) {
@@ -508,7 +508,7 @@ function showDetail(dept) {
   viewList.hidden = true
   viewDetail.hidden = false
   document.body.style.overflow = 'hidden'
-  document.title = `${dept.name} · RRHH Pilar`
+  document.title = `${dept.name} · JUMPER DAY`
   viewDetail.querySelector('.detail-main')?.scrollTo({ top: 0 })
 }
 
