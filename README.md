@@ -1,4 +1,4 @@
-# Jumper Day · RRHH Pilar
+# JUMPER DAY
 
 Web mobile-first para seleccionar departamento y ver su contenido (estilo Malvón, modo claro).
 
