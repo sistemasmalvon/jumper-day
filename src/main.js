@@ -11,6 +11,10 @@ const btnBack = document.getElementById('btn-back')
 const detailBar = document.getElementById('detail-bar')
 const detailImage = document.getElementById('detail-image')
 const detailBody = document.getElementById('detail-body')
+const btnImageExpand = document.getElementById('btn-image-expand')
+const imageLightbox = document.getElementById('image-lightbox')
+const lightboxImage = document.getElementById('lightbox-image')
+const btnLightboxClose = document.getElementById('btn-lightbox-close')
 
 function escapeHtml(value) {
   return String(value)
@@ -489,6 +493,7 @@ function renderGrid() {
 }
 
 function showList() {
+  closeImageLightbox()
   viewDetail.hidden = true
   viewList.hidden = false
   document.body.style.overflow = ''
@@ -539,15 +544,58 @@ function navigateTo(path) {
   applyRoute(path)
 }
 
-btnBack.addEventListener('click', () => navigateTo('/'))
+function openImageLightbox() {
+  if (!detailImage.src) return
+  lightboxImage.src = detailImage.currentSrc || detailImage.src
+  lightboxImage.alt = detailImage.alt || 'Imagen del departamento'
+  imageLightbox.hidden = false
+  document.body.style.overflow = 'hidden'
+  btnLightboxClose.focus()
+}
+
+function closeImageLightbox() {
+  if (imageLightbox.hidden) return
+  imageLightbox.hidden = true
+  lightboxImage.removeAttribute('src')
+  lightboxImage.alt = ''
+  if (!viewDetail.hidden) {
+    document.body.style.overflow = 'hidden'
+  } else {
+    document.body.style.overflow = ''
+  }
+}
+
+btnBack.addEventListener('click', () => {
+  closeImageLightbox()
+  navigateTo('/')
+})
+
+btnImageExpand.addEventListener('click', (event) => {
+  event.stopPropagation()
+  openImageLightbox()
+})
+
+btnLightboxClose.addEventListener('click', () => closeImageLightbox())
+
+imageLightbox.addEventListener('click', (event) => {
+  if (event.target === imageLightbox) closeImageLightbox()
+})
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !viewDetail.hidden) {
+  if (event.key !== 'Escape') return
+  if (!imageLightbox.hidden) {
+    closeImageLightbox()
+    return
+  }
+  if (!viewDetail.hidden) {
     navigateTo('/')
   }
 })
 
-window.addEventListener('popstate', () => applyRoute())
+window.addEventListener('popstate', () => {
+  closeImageLightbox()
+  applyRoute()
+})
 
 renderGrid()
 applyRoute()

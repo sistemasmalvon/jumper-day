@@ -346,6 +346,43 @@ img {
   background: var(--color-bg);
 }
 
+.btn-image-expand {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  background: rgba(26, 22, 20, 0.55);
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
+}
+
+.btn-image-expand svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.btn-image-expand:hover {
+  background: rgba(26, 22, 20, 0.75);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn-image-expand:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .detail-bar {
   position: absolute;
   top: 0;
@@ -577,6 +614,67 @@ img {
   font-size: 0.9375rem;
   font-weight: 700;
   color: var(--color-text);
+}
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(1rem + env(safe-area-inset-top))
+    calc(1rem + env(safe-area-inset-right))
+    calc(1rem + env(safe-area-inset-bottom))
+    calc(1rem + env(safe-area-inset-left));
+  background: rgba(10, 8, 7, 0.92);
+  animation: mvFadeIn var(--motion-base) ease both;
+}
+
+.image-lightbox[hidden] {
+  display: none !important;
+}
+
+.lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.btn-lightbox-close {
+  position: absolute;
+  top: calc(0.75rem + env(safe-area-inset-top));
+  right: calc(0.75rem + env(safe-area-inset-right));
+  z-index: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 2px;
+  background: rgba(26, 22, 20, 0.55);
+  color: #ffffff;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) ease;
+}
+
+.btn-lightbox-close:hover {
+  background: rgba(26, 22, 20, 0.8);
+}
+
+.btn-lightbox-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 .malvon-scroll::-webkit-scrollbar {

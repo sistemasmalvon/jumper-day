@@ -61,10 +61,44 @@
         <div class="detail-media">
           <span class="detail-bar" id="detail-bar" aria-hidden="true"></span>
           <img id="detail-image" class="detail-image" alt="" />
+          <button
+            id="btn-image-expand"
+            type="button"
+            class="btn-image-expand"
+            aria-label="Ver imagen en pantalla completa"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 3H3v5" />
+              <path d="M16 3h5v5" />
+              <path d="M8 21H3v-5" />
+              <path d="M16 21h5v-5" />
+            </svg>
+          </button>
         </div>
 
         <article class="detail-body" id="detail-body"></article>
       </main>
+    </div>
+
+    <div id="image-lightbox" class="image-lightbox" hidden>
+      <button
+        id="btn-lightbox-close"
+        type="button"
+        class="btn-lightbox-close"
+        aria-label="Cerrar pantalla completa"
+      >
+        ×
+      </button>
+      <img id="lightbox-image" class="lightbox-image" alt="" />
     </div>
 
     <script type="module" src="/src/main.js"></script>
