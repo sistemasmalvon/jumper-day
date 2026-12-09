@@ -8,6 +8,8 @@ export const DEPARTMENTS = [
     image: '/departments/compras.webp',
     thumb: '/departments/thumbs/compras.webp',
     content: {
+      icon: 'cheese',
+      listIcon: 'check',
       title: 'Dehesa del Acuerdo',
       tagline: 'Queso Curado · Departamento de Compras · Afinado durante años de negociaciones',
       intro: [
@@ -43,6 +45,7 @@ export const DEPARTMENTS = [
       ],
       ingredients: {
         title: 'Ingredientes',
+        itemIcon: 'cheese',
         items: [
           'Proveedores de confianza',
           'Calidad contrastada',
@@ -61,6 +64,7 @@ export const DEPARTMENTS = [
       },
       quality: {
         title: 'Sello de calidad',
+        itemIcon: 'star',
         items: [
           'Selección limitada',
           'Afinado por especialistas',
@@ -70,6 +74,7 @@ export const DEPARTMENTS = [
       },
       closing: {
         title: 'Mensaje del productor',
+        icons: ['cheese'],
         paragraphs: [
           'Un buen acuerdo es como un buen queso curado.',
           'Lleva tiempo, requiere paciencia y mejora con la experiencia.',
@@ -86,6 +91,8 @@ export const DEPARTMENTS = [
     image: '/departments/expansion.webp',
     thumb: '/departments/thumbs/expansion.webp',
     content: {
+      icon: 'wine',
+      listIcon: 'check',
       title: 'La Parra Nómada',
       tagline: 'Blend Internacional · Selección Especial Expansión',
       intro: [
@@ -122,11 +129,18 @@ export const DEPARTMENTS = [
       blend: {
         title: 'Composición del Blend',
         lead: 'Elaborado con una cuidada selección de variedades procedentes de:',
-        items: ['España', 'Portugal', 'Francia', 'Estados Unidos', 'Canadá'],
+        items: [
+          { text: 'España', icon: 'flagEs' },
+          { text: 'Portugal', icon: 'flagPt' },
+          { text: 'Francia', icon: 'flagFr' },
+          { text: 'Estados Unidos', icon: 'flagUs' },
+          { text: 'Canadá', icon: 'flagCa' },
+        ],
       },
       future: {
         title: 'Añadas futuras',
         lead: 'Actualmente en proceso de maduración:',
+        itemIcon: 'grapes',
         items: ['Próximos mercados'],
         paragraphs: [
           'Porque la expansión, igual que un gran vino, nunca termina de elaborarse.',
@@ -136,10 +150,10 @@ export const DEPARTMENTS = [
       tastingNotes: {
         title: 'Notas de cata',
         items: [
-          { label: 'Entrada', text: 'Fresca con aroma a nuevas aperturas.' },
-          { label: 'Matices', text: 'Internacionales.' },
-          { label: 'Final', text: 'Largo con recuerdos de nuevos mercados.' },
-          { label: 'Persistencia', text: 'Elegante de locales todavía por descubrir.' },
+          { label: 'Entrada', text: 'Fresca con aroma a nuevas aperturas.', icon: 'apple' },
+          { label: 'Matices', text: 'Internacionales.', icon: 'globe' },
+          { label: 'Final', text: 'Largo con recuerdos de nuevos mercados.', icon: 'plane' },
+          { label: 'Persistencia', text: 'Elegante de locales todavía por descubrir.', icon: 'store' },
         ],
       },
       pairing: {
@@ -160,9 +174,11 @@ export const DEPARTMENTS = [
           'Elaborado con visión de futuro',
           'Apto para cruzar fronteras',
         ],
+        itemIcon: 'star',
       },
       closing: {
         title: 'Mensaje de la bodega',
+        icons: ['wine', 'globe', 'plane'],
         paragraphs: [
           'Algunas marcas crecen abriendo más tiendas.',
           'Otras crecen llegando más lejos.',
@@ -180,6 +196,8 @@ export const DEPARTMENTS = [
     image: '/departments/finanzas.webp',
     thumb: '/departments/thumbs/finanzas.webp',
     content: {
+      icon: 'ticket',
+      listIcon: 'check',
       title: 'Departamento de Finanzas',
       tagline: 'Los guardianes de que todo cuadre',
       intro: [
@@ -238,6 +256,7 @@ export const DEPARTMENTS = [
       ],
       prize: {
         title: 'Premio Starordinario',
+        icon: 'party',
         text: 'Cierre de mes al primer intento',
       },
       curiosities: {
@@ -256,6 +275,7 @@ export const DEPARTMENTS = [
           'Porque detrás de cada apertura, cada proyecto y cada empanada vendida, siempre hay alguien haciendo que los números cuadren.',
         ],
         signoff: 'Departamento de Finanzas · Empanadas Malvón',
+        icons: ['money', 'tree'],
       },
     },
   },
@@ -266,6 +286,8 @@ export const DEPARTMENTS = [
     image: '/departments/it.webp',
     thumb: '/departments/thumbs/it.webp',
     content: {
+      icon: 'laptop',
+      listIcon: 'check',
       title: 'Reiniciard®',
       tagline: 'Edición 2.0 · Ahora con trocitos crujientes de IA y sabor a cookies aceptadas sin leer',
       intro: [
@@ -302,6 +324,7 @@ export const DEPARTMENTS = [
       formula: {
         title: 'Fórmula mejorada',
         lead: 'Ahora con:',
+        itemIcon: 'sparkles',
         items: [
           'IA integrada',
           'Más automatización',
@@ -369,6 +392,7 @@ export const DEPARTMENTS = [
       },
       certifications: {
         title: 'Certificaciones',
+        itemIcon: 'star',
         items: [
           'Cloud Ready',
           'Copilot Enhanced',
@@ -395,6 +419,7 @@ export const DEPARTMENTS = [
         highlight: 'REINICIE Y VUELVA A INTENTARLO.',
         signoff:
           'Reiniciard® · Turrón Edición 2.0 con trocitos crujientes de IA y sabor a cookies aceptadas sin leer',
+        icons: ['laptop', 'chocolate', 'cookie', 'robot'],
       },
     },
   },
@@ -405,6 +430,8 @@ export const DEPARTMENTS = [
     image: '/departments/marketing.webp',
     thumb: '/departments/thumbs/marketing.webp',
     content: {
+      icon: 'chocolate',
+      listIcon: 'check',
       title: 'Bombones Marketing Collection: Los Angelitos',
       tagline: 'El surtido que hace irresistible la marca',
       intro: [
@@ -447,6 +474,7 @@ export const DEPARTMENTS = [
       },
       specialty: {
         title: 'Especialidad de la casa',
+        itemIcon: 'dumpling',
         items: [
           'Transformar empanadas en experiencias.',
           'Transformar clientes en embajadores.',
@@ -468,6 +496,7 @@ export const DEPARTMENTS = [
       },
       prize: {
         title: 'Edición Especial',
+        icon: 'chocolate',
         text: 'Bombones rellenos de creatividad, estrategia y alguna que otra petición urgente para ayer.',
       },
       closing: {
@@ -478,6 +507,7 @@ export const DEPARTMENTS = [
           'Marketing se encarga de que la primera impresión sea tan buena que la segunda sea inevitable.',
         ],
         signoff: 'Departamento de Marketing · Empanadas Malvón',
+        icons: ['chocolate', 'dumpling', 'sparkles'],
       },
     },
   },
@@ -488,6 +518,8 @@ export const DEPARTMENTS = [
     image: '/departments/operaciones.webp',
     thumb: '/departments/thumbs/operaciones.webp',
     content: {
+      icon: 'dumpling',
+      listIcon: 'check',
       title: 'Selección Operaciones',
       tagline: 'La caja que hace que todo llegue caliente y a tiempo',
       intro: [
@@ -501,18 +533,21 @@ export const DEPARTMENTS = [
       roles: [
         {
           title: 'Empanada Dirección',
+          icon: 'dumpling',
           nickname: 'La receta original',
           lead: 'Puede que no la veas todos los días, pero está detrás de todo el menú. Define prioridades, toma decisiones y marca el rumbo.',
           items: ['Estrategia', 'Coordinación', 'Visión global'],
         },
         {
           title: 'Empanada de Datos',
+          icon: 'chart',
           nickname: 'Ingredientes medidos al gramo',
           lead: 'Porque detrás de cada decisión hay números. Y detrás de esos números siempre hay alguien analizándolos.',
           items: ['KPIs', 'Análisis', 'Reporting', 'Mejora continua'],
         },
         {
           title: 'Empanada Delivery',
+          icon: 'scooter',
           nickname: 'Recién salida del horno',
           lead: 'Especialmente diseñada para llegar donde haga falta.',
           items: [
@@ -524,6 +559,7 @@ export const DEPARTMENTS = [
         },
         {
           title: 'Empanada Formación',
+          icon: 'graduation',
           nickname: 'La receta que se transmite',
           lead: 'Porque ninguna empanada sale igual de bien si nadie enseña cómo hacerla.',
           items: [
@@ -535,6 +571,7 @@ export const DEPARTMENTS = [
         },
         {
           title: 'Empanada Soporte',
+          icon: 'store',
           nickname: 'La favorita de las tiendas',
           lead: 'Disponible cuando surge una duda. Y también cuando surgen diez a la vez.',
           items: [
@@ -546,6 +583,7 @@ export const DEPARTMENTS = [
         },
         {
           title: 'Empanada Catering',
+          icon: 'party',
           nickname: 'Formato familiar',
           lead: 'Pensada para grandes ocasiones.',
           items: [
@@ -557,6 +595,7 @@ export const DEPARTMENTS = [
         },
         {
           title: 'Empanada District Manager',
+          icon: 'map',
           nickname: 'La receta viajera',
           lead: 'Recorre más tiendas que ninguna otra variedad. Siempre comprobando que la experiencia sea la misma en todas partes.',
           items: [
@@ -568,6 +607,7 @@ export const DEPARTMENTS = [
         },
         {
           title: 'Empanada Mantenimiento',
+          icon: 'wrench',
           nickname: 'Crujiente por fuera, imprescindible por dentro',
           lead: 'No suele ser protagonista. Hasta que deja de estar.',
           items: [
@@ -599,6 +639,7 @@ export const DEPARTMENTS = [
           'Exactamente igual que en Operaciones.',
         ],
         signoff: 'Selección Operaciones Malvón',
+        icon: 'dumpling',
         note: 'La caja que hace que todo funcione.',
       },
     },
@@ -610,6 +651,8 @@ export const DEPARTMENTS = [
     image: '/departments/rrhh.webp',
     thumb: '/departments/thumbs/rrhh.webp',
     content: {
+      icon: 'meat',
+      listIcon: 'check',
       title: 'Gran Reserva Talento',
       tagline: 'Capital Humano y Talento · Curado lentamente para dar lo mejor de sí',
       intro: [
@@ -647,14 +690,17 @@ export const DEPARTMENTS = [
         items: [
           {
             title: 'Fábrica',
+            icon: 'factory',
             text: 'Donde todo empieza. Seleccionando, incorporando y acompañando a quienes hacen posible la producción diaria.',
           },
           {
             title: 'Tiendas',
+            icon: 'dumpling',
             text: 'El corte más fino y exigente. Con cientos de personas representando la marca cada día frente al cliente.',
           },
           {
             title: 'Oficina',
+            icon: 'building',
             text: 'La parte que conecta y coordina el conjunto. Asegurando que cada área disponga de las personas, herramientas y apoyo necesarios para seguir creciendo.',
           },
         ],
@@ -670,6 +716,7 @@ export const DEPARTMENTS = [
       },
       pairing: {
         title: 'Maridaje recomendado',
+        itemIcon: 'wine',
         items: [
           'Managers con dudas.',
           'Tiendas con incidencias.',
@@ -685,6 +732,7 @@ export const DEPARTMENTS = [
           'Con las personas ocurre exactamente lo mismo.',
         ],
         signoff: 'Gran Reserva Talento · Capital Humano y Talento · Empanadas Malvón',
+        icons: ['meat', 'sparkles'],
         note: 'Puede contener trazas de paciencia. Muchas trazas de paciencia.',
       },
     },
@@ -696,6 +744,8 @@ export const DEPARTMENTS = [
     image: '/departments/socios.webp',
     thumb: '/departments/thumbs/socios.webp',
     content: {
+      icon: 'wine',
+      listIcon: 'check',
       title: 'Tres Cepas',
       tagline: 'Gran Reserva Fundadores · Producción ilimitada',
       intro: [
@@ -708,14 +758,17 @@ export const DEPARTMENTS = [
         items: [
           {
             title: 'Cepa de la visión',
+            icon: 'grapes',
             text: 'La capacidad de imaginar una marca cuando todavía no existía. De ver una oportunidad donde otros solo veían una idea.',
           },
           {
             title: 'Cepa de la perseverancia',
+            icon: 'grapes',
             text: 'La convicción de seguir adelante cosecha tras cosecha. Porque las grandes marcas no se construyen en una sola vendimia.',
           },
           {
             title: 'Cepa del crecimiento',
+            icon: 'grapes',
             text: 'La habilidad de convertir una primera tienda en un proyecto capaz de cruzar fronteras sin perder su esencia.',
           },
         ],
@@ -760,15 +813,16 @@ export const DEPARTMENTS = [
       pairing: {
         title: 'Maridaje recomendado',
         items: [
-          'Nuevas aperturas',
-          'Nuevos mercados',
-          'Nuevos socios',
-          'Nuevos proyectos',
-          'Nuevos retos',
+          { text: 'Nuevas aperturas', icon: 'dumpling' },
+          { text: 'Nuevos mercados', icon: 'globe' },
+          { text: 'Nuevos socios', icon: 'handshake' },
+          { text: 'Nuevos proyectos', icon: 'rocket' },
+          { text: 'Nuevos retos', icon: 'chartUp' },
         ],
       },
       certifications: {
         title: 'Certificaciones',
+        itemIcon: 'star',
         items: [
           'Añada 2017',
           'Producción ilimitada',
@@ -785,6 +839,8 @@ export const DEPARTMENTS = [
           'Y, como cualquier gran proyecto, sigue mejorando con el tiempo.',
         ],
         signoff: 'Tres Cepas · Gran Reserva Fundadores · Añada 2017 · Producción ilimitada',
+        icon: 'wine',
+        icons: ['wine', 'dumpling', 'globe'],
         note: 'Porque las mejores añadas todavía están por llegar.',
       },
     },

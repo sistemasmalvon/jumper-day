@@ -1,4 +1,5 @@
 import { DEPARTMENTS, getDepartmentById } from './departments.js'
+import { iconHtml } from './icons.js'
 
 const STORAGE_KEY = 'rrhh-pilar:departmentId'
 
@@ -17,6 +18,20 @@ function escapeHtml(value) {
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
+}
+
+function titled(text, icon) {
+  return `${icon ? iconHtml(icon) : ''}<span>${escapeHtml(text)}</span>`
+}
+
+function renderListItems(items, defaultIcon = 'check') {
+  return (items || [])
+    .map((item) => {
+      const text = typeof item === 'string' ? item : item.text || item.label || ''
+      const icon = typeof item === 'string' ? defaultIcon : item.icon || defaultIcon
+      return `<li class="dept-li">${iconHtml(icon)}<span>${escapeHtml(text)}</span></li>`
+    })
+    .join('')
 }
 
 function pathToDeptId(pathname = window.location.pathname) {
@@ -54,12 +69,10 @@ function renderDeptContent(content) {
 
   const roles = (content.roles || [])
     .map((role) => {
-      const items = (role.items || [])
-        .map((item) => `<li>${escapeHtml(item)}</li>`)
-        .join('')
+      const items = renderListItems(role.items, role.listIcon || content.listIcon || 'check')
       return `
         <section class="dept-role">
-          <h2 class="dept-role-title">${escapeHtml(role.title)}</h2>
+          <h2 class="dept-role-title">${titled(role.title, role.icon)}</h2>
           ${role.nickname ? `<p class="dept-role-nick">${escapeHtml(role.nickname)}</p>` : ''}
           ${role.lead ? `<p class="dept-p">${escapeHtml(role.lead)}</p>` : ''}
           ${items ? `<ul class="dept-list">${items}</ul>` : ''}
@@ -83,11 +96,7 @@ function renderDeptContent(content) {
     ? `
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.specialty.title)}</h2>
-        <ul class="dept-list">
-          ${(content.specialty.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-list">${renderListItems(content.specialty.items, content.specialty.itemIcon || 'dumpling')}</ul>
       </section>
     `
     : ''
@@ -101,9 +110,10 @@ function renderDeptContent(content) {
           .join('')}
         ${
           content.international.items?.length
-            ? `<ul class="dept-list">${content.international.items
-                .map((item) => `<li>${escapeHtml(item)}</li>`)
-                .join('')}</ul>`
+            ? `<ul class="dept-list">${renderListItems(
+                content.international.items,
+                content.international.itemIcon || content.listIcon || 'check',
+              )}</ul>`
             : ''
         }
       </section>
@@ -118,7 +128,7 @@ function renderDeptContent(content) {
           .map(
             (item) => `
               <div class="dept-subcard">
-                <h3 class="dept-subcard-title">${escapeHtml(item.title)}</h3>
+                <h3 class="dept-subcard-title">${titled(item.title, item.icon)}</h3>
                 <p class="dept-p">${escapeHtml(item.text)}</p>
               </div>
             `,
@@ -132,11 +142,10 @@ function renderDeptContent(content) {
     ? `
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.tasting.title)}</h2>
-        <ul class="dept-curiosities">
-          ${(content.tasting.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-curiosities">${renderListItems(
+          content.tasting.items,
+          content.tasting.itemIcon || null,
+        )}</ul>
       </section>
     `
     : ''
@@ -149,7 +158,7 @@ function renderDeptContent(content) {
           .map(
             (item) => `
               <div class="dept-subcard">
-                <h3 class="dept-subcard-title">${escapeHtml(item.title)}</h3>
+                <h3 class="dept-subcard-title">${titled(item.title, item.icon || 'grapes')}</h3>
                 <p class="dept-p">${escapeHtml(item.text)}</p>
               </div>
             `,
@@ -164,11 +173,10 @@ function renderDeptContent(content) {
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.aging.title)}</h2>
         ${content.aging.lead ? `<p class="dept-p">${escapeHtml(content.aging.lead)}</p>` : ''}
-        <ul class="dept-list">
-          ${(content.aging.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-list">${renderListItems(
+          content.aging.items,
+          content.aging.itemIcon || content.listIcon || 'check',
+        )}</ul>
       </section>
     `
     : ''
@@ -189,11 +197,7 @@ function renderDeptContent(content) {
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.blend.title)}</h2>
         ${content.blend.lead ? `<p class="dept-p">${escapeHtml(content.blend.lead)}</p>` : ''}
-        <ul class="dept-list">
-          ${(content.blend.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-list">${renderListItems(content.blend.items, content.blend.itemIcon || 'check')}</ul>
       </section>
     `
     : ''
@@ -205,9 +209,10 @@ function renderDeptContent(content) {
         ${content.future.lead ? `<p class="dept-p">${escapeHtml(content.future.lead)}</p>` : ''}
         ${
           content.future.items?.length
-            ? `<ul class="dept-list">${content.future.items
-                .map((item) => `<li>${escapeHtml(item)}</li>`)
-                .join('')}</ul>`
+            ? `<ul class="dept-list">${renderListItems(
+                content.future.items,
+                content.future.itemIcon || 'grapes',
+              )}</ul>`
             : ''
         }
         ${(content.future.paragraphs || [])
@@ -222,11 +227,10 @@ function renderDeptContent(content) {
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.pairing.title)}</h2>
         ${content.pairing.lead ? `<p class="dept-p">${escapeHtml(content.pairing.lead)}</p>` : ''}
-        <ul class="dept-list">
-          ${(content.pairing.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-list">${renderListItems(
+          content.pairing.items,
+          content.pairing.itemIcon || content.listIcon || 'check',
+        )}</ul>
       </section>
     `
     : ''
@@ -235,11 +239,10 @@ function renderDeptContent(content) {
     ? `
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.ingredients.title)}</h2>
-        <ul class="dept-list">
-          ${(content.ingredients.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-list">${renderListItems(
+          content.ingredients.items,
+          content.ingredients.itemIcon || content.listIcon || 'check',
+        )}</ul>
       </section>
     `
     : ''
@@ -249,11 +252,10 @@ function renderDeptContent(content) {
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.formula.title)}</h2>
         ${content.formula.lead ? `<p class="dept-p">${escapeHtml(content.formula.lead)}</p>` : ''}
-        <ul class="dept-list">
-          ${(content.formula.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-list">${renderListItems(
+          content.formula.items,
+          content.formula.itemIcon || 'sparkles',
+        )}</ul>
       </section>
     `
     : ''
@@ -278,11 +280,10 @@ function renderDeptContent(content) {
     ? `
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.compatibility.title)}</h2>
-        <ul class="dept-list">
-          ${(content.compatibility.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-list">${renderListItems(
+          content.compatibility.items,
+          content.compatibility.itemIcon || content.listIcon || 'check',
+        )}</ul>
       </section>
     `
     : ''
@@ -292,11 +293,7 @@ function renderDeptContent(content) {
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.nutrition.title)}</h2>
         ${content.nutrition.lead ? `<p class="dept-p">${escapeHtml(content.nutrition.lead)}</p>` : ''}
-        <ul class="dept-curiosities">
-          ${(content.nutrition.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-curiosities">${renderListItems(content.nutrition.items, null)}</ul>
       </section>
     `
     : ''
@@ -306,11 +303,7 @@ function renderDeptContent(content) {
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.warnings.title)}</h2>
         ${content.warnings.lead ? `<p class="dept-p">${escapeHtml(content.warnings.lead)}</p>` : ''}
-        <ul class="dept-curiosities">
-          ${(content.warnings.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-curiosities">${renderListItems(content.warnings.items, null)}</ul>
       </section>
     `
     : ''
@@ -337,11 +330,10 @@ function renderDeptContent(content) {
     ? `
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.certifications.title)}</h2>
-        <ul class="dept-list">
-          ${(content.certifications.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-list">${renderListItems(
+          content.certifications.items,
+          content.certifications.itemIcon || 'star',
+        )}</ul>
       </section>
     `
     : ''
@@ -354,7 +346,7 @@ function renderDeptContent(content) {
           .map(
             (item) => `
               <div class="dept-subcard">
-                <h3 class="dept-subcard-title">${escapeHtml(item.label)}</h3>
+                <h3 class="dept-subcard-title">${titled(item.label, item.icon)}</h3>
                 <p class="dept-p">${escapeHtml(item.text)}</p>
               </div>
             `,
@@ -370,12 +362,17 @@ function renderDeptContent(content) {
         <h2 class="dept-section-title">${escapeHtml(content.quality.title)}</h2>
         ${
           content.quality.items?.length
-            ? `<ul class="dept-list">${content.quality.items
-                .map((item) => `<li>${escapeHtml(item)}</li>`)
-                .join('')}</ul>`
+            ? `<ul class="dept-list">${renderListItems(
+                content.quality.items,
+                content.quality.itemIcon || 'star',
+              )}</ul>`
             : ''
         }
-        ${content.quality.text ? `<p class="dept-prize">${escapeHtml(content.quality.text)}</p>` : ''}
+        ${
+          content.quality.text
+            ? `<p class="dept-prize">${content.quality.icon ? iconHtml(content.quality.icon) : ''}<span>${escapeHtml(content.quality.text)}</span></p>`
+            : ''
+        }
       </section>
     `
     : ''
@@ -384,7 +381,7 @@ function renderDeptContent(content) {
     ? `
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.prize.title)}</h2>
-        <p class="dept-prize">${escapeHtml(content.prize.text)}</p>
+        <p class="dept-prize">${content.prize.icon ? iconHtml(content.prize.icon) : ''}<span>${escapeHtml(content.prize.text)}</span></p>
       </section>
     `
     : ''
@@ -393,25 +390,25 @@ function renderDeptContent(content) {
     ? `
       <section class="dept-block">
         <h2 class="dept-section-title">${escapeHtml(content.curiosities.title)}</h2>
-        <ul class="dept-curiosities">
-          ${(content.curiosities.items || [])
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join('')}
-        </ul>
+        <ul class="dept-curiosities">${renderListItems(content.curiosities.items, null)}</ul>
       </section>
     `
     : ''
 
+  const closingIcons = (content.closing?.icons || [])
+    .map((name) => iconHtml(name))
+    .join('')
+
   const closing = content.closing
     ? `
       <section class="dept-block dept-closing">
-        <h2 class="dept-section-title">${escapeHtml(content.closing.title)}</h2>
+        <h2 class="dept-section-title">${titled(content.closing.title, content.closing.icon)}</h2>
         ${(content.closing.paragraphs || [])
           .map((p) => `<p class="dept-p">${escapeHtml(p)}</p>`)
           .join('')}
         ${
           content.closing.signoff
-            ? `<p class="dept-signoff">${escapeHtml(content.closing.signoff)}</p>`
+            ? `<p class="dept-signoff">${closingIcons}<span>${escapeHtml(content.closing.signoff)}</span></p>`
             : ''
         }
         ${
@@ -430,7 +427,7 @@ function renderDeptContent(content) {
 
   return `
     <p class="login-eyebrow">Departamento</p>
-    <h1 class="login-title dept-title">${escapeHtml(content.title)}</h1>
+    <h1 class="login-title dept-title">${titled(content.title, content.icon)}</h1>
     ${content.tagline ? `<p class="dept-tagline">${escapeHtml(content.tagline)}</p>` : ''}
     <div class="dept-intro">${intro}</div>
     ${masters}

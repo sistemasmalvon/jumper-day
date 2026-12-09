@@ -414,11 +414,51 @@ img {
 }
 
 .dept-role-title,
+.dept-section-title,
+.dept-subcard-title,
+.dept-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dept-role-title,
 .dept-section-title {
   margin: 0 0 0.35rem;
   font-size: 1.0625rem;
   font-weight: 700;
   color: var(--color-text);
+}
+
+.dept-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.05em;
+  height: 1.05em;
+  color: var(--color-accent);
+}
+
+.dept-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dept-title .dept-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.dept-prize,
+.dept-signoff {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.dept-prize .dept-icon,
+.dept-signoff .dept-icon {
+  margin-top: 0.15em;
 }
 
 .dept-role-nick {
@@ -438,9 +478,13 @@ img {
 }
 
 .dept-list li,
-.dept-curiosities li {
+.dept-curiosities li,
+.dept-li {
   position: relative;
-  padding: 0.35rem 0 0.35rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
   font-size: 0.9rem;
   line-height: 1.45;
   color: var(--color-text);
@@ -452,18 +496,21 @@ img {
   border-top: none;
 }
 
-.dept-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.75rem;
-  width: 0.45rem;
-  height: 0.45rem;
-  background: var(--color-accent);
-  border-radius: 1px;
+.dept-list .dept-icon {
+  margin-top: 0.12em;
 }
 
-.dept-curiosities li::before {
+.dept-curiosities .dept-icon {
+  color: var(--color-brand-taupe);
+  margin-top: 0.12em;
+}
+
+/* Fallback bullet when a list item has no icon */
+.dept-curiosities li:not(:has(.dept-icon)) {
+  padding-left: 1.25rem;
+}
+
+.dept-curiosities li:not(:has(.dept-icon))::before {
   content: "";
   position: absolute;
   left: 0;
